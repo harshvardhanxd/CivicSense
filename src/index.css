@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --portal-bg: #111318;
+  --portal-secondary: #191E27;
+  --portal-elevated: #202936;
+  --portal-border: rgba(238, 241, 245, 0.1);
+  --gov-blue: #4E7DB1;
+  --gov-teal: #3E8E87;
+  --text-primary: #EEF1F5;
+  --text-secondary: #98A3B3;
+}
+
+html {
+  background-color: var(--portal-bg);
+}
+
+body {
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  line-height: 1.55;
+  background-color: var(--portal-bg);
+  color: var(--text-primary);
+}
+
+/* Accessible high-contrast keyboard focus indicator */
+:where(a:any-link, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid #74A3D4;
+  outline-offset: 2px;
+}
+
+/* Screen-reader skip link utility */
+.skip-link:not(:focus-within, :active) {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  white-space: nowrap;
+}
+
+/* Prevent underlying page scrolling when modal <dialog> is open */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(9, 11, 15, 0.8);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
